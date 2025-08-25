@@ -30,7 +30,13 @@ form.addEventListener("submit", async (event) => {
 });
 
 const formIsValid = (article) => {
-	if (!article.author || !article.Category || !article.content) {
+	if (
+		!article.author ||
+		!article.category ||
+		!article.content ||
+		!article.image ||
+		!article.title
+	) {
 		errors.push("Vous devez renseigner tous les champs");
 	} else {
 		errors = [];
