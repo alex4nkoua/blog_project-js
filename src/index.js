@@ -26,6 +26,27 @@ const createArticles = (articles) => {
 	});
 	articleContainerElement.innerHTML = " ";
 	articleContainerElement.append(...articlesDOM);
+	const deleteButtons =
+		articleContainerElement.querySelectorAll(".btn-danger");
+	deleteButtons.forEach((button) => {
+		button.addEventListener("click", async (event) => {
+			try {
+				const target = event.target;
+				const articleId = target.dataset.id;
+				const response = await fetch(
+					`https://restapi.fr/api/articles/${articleId}`,
+					{
+						method: "DELETE",
+					}
+				);
+				const body = await response.json();
+				fetchArticle();
+				console.log(body);
+			} catch (error) {
+				console.log("error : ", error);
+			}
+		});
+	});
 };
 
 const fetchArticle = async () => {
